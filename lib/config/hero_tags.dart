@@ -33,6 +33,10 @@ class HeroTags {
   /// Tag used to identify the short content timer picker.
   static const shortContentTimerPickerTag = "shortsBlocking.shortsTimerPicker";
 
+  /// Tag used to identify the website browsing timer picker.
+  static const websitesTimerPickerTag =
+      "websitesBlocking.websitesTimerPicker";
+
   /// Tag used to identify the block NSFW sites tile in wellbeing tab.
   static const blockNsfwTileTag = "websitesBlocking.blockNsfwTile";
 

@@ -46,6 +46,7 @@ const defaultParentalControlsModel = ParentalControls(
 const defaultWellbeingModel = Wellbeing(
   id: 0,
   allowedShortsTimeSec: 30 * 60,
+  allowedWebsitesTimeSec: 0,
   blockedFeatures: [],
   blockNsfwSites: false,
   blockedWebsites: [],

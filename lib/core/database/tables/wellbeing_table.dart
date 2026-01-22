@@ -27,6 +27,10 @@ class WellbeingTable extends Table {
   IntColumn get allowedShortsTimeSec =>
       integer().withDefault(const Constant(30 * 60))();
 
+  /// Allowed time for website browsing in SECONDS
+  IntColumn get allowedWebsitesTimeSec =>
+      integer().withDefault(const Constant(0))();
+
   /// List of feature which are blocked
   TextColumn get blockedFeatures => text()
       .map(const EnumListConverter<PlatformFeatures>(PlatformFeatures.values))

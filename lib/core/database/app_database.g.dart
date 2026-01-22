@@ -4280,6 +4280,14 @@ class $WellbeingTableTable extends WellbeingTable
       type: DriftSqlType.int,
       requiredDuringInsert: false,
       defaultValue: const Constant(30 * 60));
+  static const VerificationMeta _allowedWebsitesTimeSecMeta =
+      const VerificationMeta('allowedWebsitesTimeSec');
+  @override
+  late final GeneratedColumn<int> allowedWebsitesTimeSec =
+      GeneratedColumn<int>('allowed_websites_time_sec', aliasedName, false,
+          type: DriftSqlType.int,
+          requiredDuringInsert: false,
+          defaultValue: const Constant(0));
   @override
   late final GeneratedColumnWithTypeConverter<List<PlatformFeatures>, String>
       blockedFeatures = GeneratedColumn<String>(
@@ -4321,6 +4329,7 @@ class $WellbeingTableTable extends WellbeingTable
   List<GeneratedColumn> get $columns => [
         id,
         allowedShortsTimeSec,
+        allowedWebsitesTimeSec,
         blockedFeatures,
         blockNsfwSites,
         blockedWebsites,
@@ -4345,6 +4354,13 @@ class $WellbeingTableTable extends WellbeingTable
           allowedShortsTimeSec.isAcceptableOrUnknown(
               data['allowed_shorts_time_sec']!, _allowedShortsTimeSecMeta));
     }
+    if (data.containsKey('allowed_websites_time_sec')) {
+      context.handle(
+          _allowedWebsitesTimeSecMeta,
+          allowedWebsitesTimeSec.isAcceptableOrUnknown(
+              data['allowed_websites_time_sec']!,
+              _allowedWebsitesTimeSecMeta));
+    }
     if (data.containsKey('block_nsfw_sites')) {
       context.handle(
           _blockNsfwSitesMeta,
@@ -4364,6 +4380,9 @@ class $WellbeingTableTable extends WellbeingTable
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       allowedShortsTimeSec: attachedDatabase.typeMapping.read(
           DriftSqlType.int, data['${effectivePrefix}allowed_shorts_time_sec'])!,
+      allowedWebsitesTimeSec: attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}allowed_websites_time_sec'])!,
       blockedFeatures: $WellbeingTableTable.$converterblockedFeatures.fromSql(
           attachedDatabase.typeMapping.read(DriftSqlType.string,
               data['${effectivePrefix}blocked_features'])!),
@@ -4399,6 +4418,9 @@ class Wellbeing extends DataClass implements Insertable<Wellbeing> {
   /// Allowed time for short content in SECONDS
   final int allowedShortsTimeSec;
 
+  /// Allowed time for website browsing in SECONDS
+  final int allowedWebsitesTimeSec;
+
   /// List of feature which are blocked
   final List<PlatformFeatures> blockedFeatures;
 
@@ -4414,6 +4436,7 @@ class Wellbeing extends DataClass implements Insertable<Wellbeing> {
   const Wellbeing(
       {required this.id,
       required this.allowedShortsTimeSec,
+      required this.allowedWebsitesTimeSec,
       required this.blockedFeatures,
       required this.blockNsfwSites,
       required this.blockedWebsites,
@@ -4423,6 +4446,7 @@ class Wellbeing extends DataClass implements Insertable<Wellbeing> {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     map['allowed_shorts_time_sec'] = Variable<int>(allowedShortsTimeSec);
+    map['allowed_websites_time_sec'] = Variable<int>(allowedWebsitesTimeSec);
     {
       map['blocked_features'] = Variable<String>($WellbeingTableTable
           .$converterblockedFeatures
@@ -4445,6 +4469,7 @@ class Wellbeing extends DataClass implements Insertable<Wellbeing> {
     return WellbeingTableCompanion(
       id: Value(id),
       allowedShortsTimeSec: Value(allowedShortsTimeSec),
+      allowedWebsitesTimeSec: Value(allowedWebsitesTimeSec),
       blockedFeatures: Value(blockedFeatures),
       blockNsfwSites: Value(blockNsfwSites),
       blockedWebsites: Value(blockedWebsites),
@@ -4459,6 +4484,8 @@ class Wellbeing extends DataClass implements Insertable<Wellbeing> {
       id: serializer.fromJson<int>(json['id']),
       allowedShortsTimeSec:
           serializer.fromJson<int>(json['allowedShortsTimeSec']),
+      allowedWebsitesTimeSec:
+          serializer.fromJson<int>(json['allowedWebsitesTimeSec']),
       blockedFeatures:
           serializer.fromJson<List<PlatformFeatures>>(json['blockedFeatures']),
       blockNsfwSites: serializer.fromJson<bool>(json['blockNsfwSites']),
@@ -4473,6 +4500,7 @@ class Wellbeing extends DataClass implements Insertable<Wellbeing> {
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'allowedShortsTimeSec': serializer.toJson<int>(allowedShortsTimeSec),
+      'allowedWebsitesTimeSec': serializer.toJson<int>(allowedWebsitesTimeSec),
       'blockedFeatures':
           serializer.toJson<List<PlatformFeatures>>(blockedFeatures),
       'blockNsfwSites': serializer.toJson<bool>(blockNsfwSites),
@@ -4484,6 +4512,7 @@ class Wellbeing extends DataClass implements Insertable<Wellbeing> {
   Wellbeing copyWith(
           {int? id,
           int? allowedShortsTimeSec,
+          int? allowedWebsitesTimeSec,
           List<PlatformFeatures>? blockedFeatures,
           bool? blockNsfwSites,
           List<String>? blockedWebsites,
@@ -4491,6 +4520,8 @@ class Wellbeing extends DataClass implements Insertable<Wellbeing> {
       Wellbeing(
         id: id ?? this.id,
         allowedShortsTimeSec: allowedShortsTimeSec ?? this.allowedShortsTimeSec,
+        allowedWebsitesTimeSec:
+            allowedWebsitesTimeSec ?? this.allowedWebsitesTimeSec,
         blockedFeatures: blockedFeatures ?? this.blockedFeatures,
         blockNsfwSites: blockNsfwSites ?? this.blockNsfwSites,
         blockedWebsites: blockedWebsites ?? this.blockedWebsites,
@@ -4502,6 +4533,9 @@ class Wellbeing extends DataClass implements Insertable<Wellbeing> {
       allowedShortsTimeSec: data.allowedShortsTimeSec.present
           ? data.allowedShortsTimeSec.value
           : this.allowedShortsTimeSec,
+      allowedWebsitesTimeSec: data.allowedWebsitesTimeSec.present
+          ? data.allowedWebsitesTimeSec.value
+          : this.allowedWebsitesTimeSec,
       blockedFeatures: data.blockedFeatures.present
           ? data.blockedFeatures.value
           : this.blockedFeatures,
@@ -4522,6 +4556,7 @@ class Wellbeing extends DataClass implements Insertable<Wellbeing> {
     return (StringBuffer('Wellbeing(')
           ..write('id: $id, ')
           ..write('allowedShortsTimeSec: $allowedShortsTimeSec, ')
+          ..write('allowedWebsitesTimeSec: $allowedWebsitesTimeSec, ')
           ..write('blockedFeatures: $blockedFeatures, ')
           ..write('blockNsfwSites: $blockNsfwSites, ')
           ..write('blockedWebsites: $blockedWebsites, ')
@@ -4531,14 +4566,16 @@ class Wellbeing extends DataClass implements Insertable<Wellbeing> {
   }
 
   @override
-  int get hashCode => Object.hash(id, allowedShortsTimeSec, blockedFeatures,
-      blockNsfwSites, blockedWebsites, nsfwWebsites);
+  int get hashCode => Object.hash(id, allowedShortsTimeSec,
+      allowedWebsitesTimeSec, blockedFeatures, blockNsfwSites, blockedWebsites,
+      nsfwWebsites);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is Wellbeing &&
           other.id == this.id &&
           other.allowedShortsTimeSec == this.allowedShortsTimeSec &&
+          other.allowedWebsitesTimeSec == this.allowedWebsitesTimeSec &&
           other.blockedFeatures == this.blockedFeatures &&
           other.blockNsfwSites == this.blockNsfwSites &&
           other.blockedWebsites == this.blockedWebsites &&
@@ -4548,6 +4585,7 @@ class Wellbeing extends DataClass implements Insertable<Wellbeing> {
 class WellbeingTableCompanion extends UpdateCompanion<Wellbeing> {
   final Value<int> id;
   final Value<int> allowedShortsTimeSec;
+  final Value<int> allowedWebsitesTimeSec;
   final Value<List<PlatformFeatures>> blockedFeatures;
   final Value<bool> blockNsfwSites;
   final Value<List<String>> blockedWebsites;
@@ -4555,6 +4593,7 @@ class WellbeingTableCompanion extends UpdateCompanion<Wellbeing> {
   const WellbeingTableCompanion({
     this.id = const Value.absent(),
     this.allowedShortsTimeSec = const Value.absent(),
+    this.allowedWebsitesTimeSec = const Value.absent(),
     this.blockedFeatures = const Value.absent(),
     this.blockNsfwSites = const Value.absent(),
     this.blockedWebsites = const Value.absent(),
@@ -4563,6 +4602,7 @@ class WellbeingTableCompanion extends UpdateCompanion<Wellbeing> {
   WellbeingTableCompanion.insert({
     this.id = const Value.absent(),
     this.allowedShortsTimeSec = const Value.absent(),
+    this.allowedWebsitesTimeSec = const Value.absent(),
     this.blockedFeatures = const Value.absent(),
     this.blockNsfwSites = const Value.absent(),
     this.blockedWebsites = const Value.absent(),
@@ -4571,6 +4611,7 @@ class WellbeingTableCompanion extends UpdateCompanion<Wellbeing> {
   static Insertable<Wellbeing> custom({
     Expression<int>? id,
     Expression<int>? allowedShortsTimeSec,
+    Expression<int>? allowedWebsitesTimeSec,
     Expression<String>? blockedFeatures,
     Expression<bool>? blockNsfwSites,
     Expression<String>? blockedWebsites,
@@ -4580,6 +4621,8 @@ class WellbeingTableCompanion extends UpdateCompanion<Wellbeing> {
       if (id != null) 'id': id,
       if (allowedShortsTimeSec != null)
         'allowed_shorts_time_sec': allowedShortsTimeSec,
+      if (allowedWebsitesTimeSec != null)
+        'allowed_websites_time_sec': allowedWebsitesTimeSec,
       if (blockedFeatures != null) 'blocked_features': blockedFeatures,
       if (blockNsfwSites != null) 'block_nsfw_sites': blockNsfwSites,
       if (blockedWebsites != null) 'blocked_websites': blockedWebsites,
@@ -4590,6 +4633,7 @@ class WellbeingTableCompanion extends UpdateCompanion<Wellbeing> {
   WellbeingTableCompanion copyWith(
       {Value<int>? id,
       Value<int>? allowedShortsTimeSec,
+      Value<int>? allowedWebsitesTimeSec,
       Value<List<PlatformFeatures>>? blockedFeatures,
       Value<bool>? blockNsfwSites,
       Value<List<String>>? blockedWebsites,
@@ -4597,6 +4641,8 @@ class WellbeingTableCompanion extends UpdateCompanion<Wellbeing> {
     return WellbeingTableCompanion(
       id: id ?? this.id,
       allowedShortsTimeSec: allowedShortsTimeSec ?? this.allowedShortsTimeSec,
+      allowedWebsitesTimeSec:
+          allowedWebsitesTimeSec ?? this.allowedWebsitesTimeSec,
       blockedFeatures: blockedFeatures ?? this.blockedFeatures,
       blockNsfwSites: blockNsfwSites ?? this.blockNsfwSites,
       blockedWebsites: blockedWebsites ?? this.blockedWebsites,
@@ -4613,6 +4659,10 @@ class WellbeingTableCompanion extends UpdateCompanion<Wellbeing> {
     if (allowedShortsTimeSec.present) {
       map['allowed_shorts_time_sec'] =
           Variable<int>(allowedShortsTimeSec.value);
+    }
+    if (allowedWebsitesTimeSec.present) {
+      map['allowed_websites_time_sec'] =
+          Variable<int>(allowedWebsitesTimeSec.value);
     }
     if (blockedFeatures.present) {
       map['blocked_features'] = Variable<String>($WellbeingTableTable
@@ -4640,6 +4690,7 @@ class WellbeingTableCompanion extends UpdateCompanion<Wellbeing> {
     return (StringBuffer('WellbeingTableCompanion(')
           ..write('id: $id, ')
           ..write('allowedShortsTimeSec: $allowedShortsTimeSec, ')
+          ..write('allowedWebsitesTimeSec: $allowedWebsitesTimeSec, ')
           ..write('blockedFeatures: $blockedFeatures, ')
           ..write('blockNsfwSites: $blockNsfwSites, ')
           ..write('blockedWebsites: $blockedWebsites, ')
@@ -8067,6 +8118,7 @@ typedef $$WellbeingTableTableCreateCompanionBuilder = WellbeingTableCompanion
     Function({
   Value<int> id,
   Value<int> allowedShortsTimeSec,
+  Value<int> allowedWebsitesTimeSec,
   Value<List<PlatformFeatures>> blockedFeatures,
   Value<bool> blockNsfwSites,
   Value<List<String>> blockedWebsites,
@@ -8076,6 +8128,7 @@ typedef $$WellbeingTableTableUpdateCompanionBuilder = WellbeingTableCompanion
     Function({
   Value<int> id,
   Value<int> allowedShortsTimeSec,
+  Value<int> allowedWebsitesTimeSec,
   Value<List<PlatformFeatures>> blockedFeatures,
   Value<bool> blockNsfwSites,
   Value<List<String>> blockedWebsites,
@@ -8096,6 +8149,10 @@ class $$WellbeingTableTableFilterComposer
 
   ColumnFilters<int> get allowedShortsTimeSec => $composableBuilder(
       column: $table.allowedShortsTimeSec,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get allowedWebsitesTimeSec => $composableBuilder(
+      column: $table.allowedWebsitesTimeSec,
       builder: (column) => ColumnFilters(column));
 
   ColumnWithTypeConverterFilters<List<PlatformFeatures>, List<PlatformFeatures>,
@@ -8135,6 +8192,10 @@ class $$WellbeingTableTableOrderingComposer
       column: $table.allowedShortsTimeSec,
       builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<int> get allowedWebsitesTimeSec => $composableBuilder(
+      column: $table.allowedWebsitesTimeSec,
+      builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<String> get blockedFeatures => $composableBuilder(
       column: $table.blockedFeatures,
       builder: (column) => ColumnOrderings(column));
@@ -8166,6 +8227,9 @@ class $$WellbeingTableTableAnnotationComposer
 
   GeneratedColumn<int> get allowedShortsTimeSec => $composableBuilder(
       column: $table.allowedShortsTimeSec, builder: (column) => column);
+
+  GeneratedColumn<int> get allowedWebsitesTimeSec => $composableBuilder(
+      column: $table.allowedWebsitesTimeSec, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<List<PlatformFeatures>, String>
       get blockedFeatures => $composableBuilder(
@@ -8209,6 +8273,7 @@ class $$WellbeingTableTableTableManager extends RootTableManager<
           updateCompanionCallback: ({
             Value<int> id = const Value.absent(),
             Value<int> allowedShortsTimeSec = const Value.absent(),
+            Value<int> allowedWebsitesTimeSec = const Value.absent(),
             Value<List<PlatformFeatures>> blockedFeatures =
                 const Value.absent(),
             Value<bool> blockNsfwSites = const Value.absent(),
@@ -8218,6 +8283,7 @@ class $$WellbeingTableTableTableManager extends RootTableManager<
               WellbeingTableCompanion(
             id: id,
             allowedShortsTimeSec: allowedShortsTimeSec,
+            allowedWebsitesTimeSec: allowedWebsitesTimeSec,
             blockedFeatures: blockedFeatures,
             blockNsfwSites: blockNsfwSites,
             blockedWebsites: blockedWebsites,
@@ -8226,6 +8292,7 @@ class $$WellbeingTableTableTableManager extends RootTableManager<
           createCompanionCallback: ({
             Value<int> id = const Value.absent(),
             Value<int> allowedShortsTimeSec = const Value.absent(),
+            Value<int> allowedWebsitesTimeSec = const Value.absent(),
             Value<List<PlatformFeatures>> blockedFeatures =
                 const Value.absent(),
             Value<bool> blockNsfwSites = const Value.absent(),
@@ -8235,6 +8302,7 @@ class $$WellbeingTableTableTableManager extends RootTableManager<
               WellbeingTableCompanion.insert(
             id: id,
             allowedShortsTimeSec: allowedShortsTimeSec,
+            allowedWebsitesTimeSec: allowedWebsitesTimeSec,
             blockedFeatures: blockedFeatures,
             blockNsfwSites: blockNsfwSites,
             blockedWebsites: blockedWebsites,

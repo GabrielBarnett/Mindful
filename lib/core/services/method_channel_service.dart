@@ -222,6 +222,7 @@ class MethodChannelService {
         jsonEncode(
           {
             "allowedShortsTimeSec": wellBeingSettings.allowedShortsTimeSec,
+            "allowedWebsitesTimeSec": wellBeingSettings.allowedWebsitesTimeSec,
             "blockNsfwSites": wellBeingSettings.blockNsfwSites,
             "blockedFeatures":
                 wellBeingSettings.blockedFeatures.map((e) => e.name).toList(),

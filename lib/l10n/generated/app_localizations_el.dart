@@ -1546,4 +1546,13 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get more_details_button => 'Περισσότερες λεπτομέρειες';
+  @override
+  String get websites_timer_heading => 'Browsing time';
+
+  @override
+  String get websites_timer_tile_title => 'Website timer';
+
+  @override
+  String get websites_timer_picker_dialog_info => 'Set a daily time limit for website browsing. Once your limit is reached, browsers will be paused until midnight.';
+
 }

@@ -66,6 +66,27 @@ Future<int?> showShortsTimerPicker({
 /// Animates the hero widget to a alert dialog containing duration picker with the provided configurations
 ///
 /// Returns time in seconds and take initial time in seconds
+Future<int?> showWebsitesTimerPicker({
+  required BuildContext context,
+  required Object heroTag,
+  required int initialTime,
+}) async =>
+    await Navigator.of(context).push<int>(
+      HeroPageRoute(
+        builder: (context) => _DurationPickerDialog(
+          title: context.locale.websites_timer_heading,
+          info: context.locale.websites_timer_picker_dialog_info,
+          icon: const Icon(FluentIcons.globe_20_regular),
+          heroTag: heroTag,
+          initialTimeInSec: initialTime,
+          positiveButtonLabel: context.locale.dialog_button_set,
+        ),
+      ),
+    );
+
+/// Animates the hero widget to a alert dialog containing duration picker with the provided configurations
+///
+/// Returns time in seconds and take initial time in seconds
 Future<int?> showFocusTimerPicker({
   required BuildContext context,
   required Object heroTag,

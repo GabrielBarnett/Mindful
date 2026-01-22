@@ -2695,6 +2695,25 @@ abstract class AppLocalizations {
   String get more_details_button;
 }
 
+
+
+  /// No description provided for @websites_timer_heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Browsing time'**
+  String get websites_timer_heading;
+
+  /// No description provided for @websites_timer_tile_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Website timer'**
+  String get websites_timer_tile_title;
+
+  /// No description provided for @websites_timer_picker_dialog_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a daily time limit for website browsing. Once your limit is reached, browsers will be paused until midnight.'**
+  String get websites_timer_picker_dialog_info;
 class _AppLocalizationsDelegate
     extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
