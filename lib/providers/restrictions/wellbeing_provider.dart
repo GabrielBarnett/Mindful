@@ -75,4 +75,9 @@ class WellBeingNotifier extends StateNotifier<Wellbeing> {
   /// Sets the allowed time limit for short content consumption.
   void setAllowedShortContentTime(int timeSec) =>
       state = state.copyWith(allowedShortsTimeSec: timeSec > 0 ? timeSec : -1);
+
+  /// Sets the allowed time limit for website browsing.
+  void setAllowedWebsitesTime(int timeSec) => state = state.copyWith(
+        allowedWebsitesTimeSec: timeSec > 0 ? timeSec : -1,
+      );
 }
